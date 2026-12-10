@@ -27,6 +27,9 @@ display name goes here instead).
   green gate no longer hides a brand-new file ([#1395](https://github.com/OrangePeachPink/sprout/pull/1395)).
 - **[@Jethin10](https://github.com/Jethin10)** — retired the `honest-empty` term from live analytics test
   identifiers in favor of `calm-empty` ([#1616](https://github.com/OrangePeachPink/sprout/pull/1616)).
+- **[@alphan3231](https://github.com/alphan3231)** — local-config ignore fences now match every
+  `config/` directory, so a module-local registry cannot leak
+  ([#1724](https://github.com/OrangePeachPink/sprout/issues/1724)).
 
 <!-- New contributors are added here as their first PR merges (handle-only default; name on request). -->
 
