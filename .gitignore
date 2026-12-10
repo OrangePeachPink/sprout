@@ -32,29 +32,33 @@ firmware/platformio_local.ini
 
 # Environmental context: the rig's HOME coordinates + the weather cache (PRD-0002 R6 /
 # ADR-0013 §3) - the repo is public-ready, so these MUST NEVER be committed.
-config/location.local.json
+# `**/config/` so a module-local checkout's copy (e.g. tools/analytics/config/) is fenced
+# too: a slash anchors a pattern to this file's directory, and an untracked live copy in
+# any other config/ directory is one careless `git add` from a public commit (#1724).
+**/config/location.local.json
 reports/weather/
 # but DO commit the placeholder template:
 !config/location.example.json
 # Multi-device fleet registry (#485): board + per-channel plant assignments. The real
 # fleet (home layout) stays local; the placeholder template IS committed.
-config/devices.local.json
+**/config/devices.local.json
 !config/devices.example.json
 # Plant / pot / site profile registry (#675, ADR-0029): pot sizes + home placement
 # describe the maintainer's windowsill; the real instance stays local, template committed.
-config/plant_profiles.local.json
+**/config/plant_profiles.local.json
 !config/plant_profiles.example.json
 credentials.h
 # identifier-guard denylist (#558): operator-sensitive literals the guard greps
 # committed text for - home network names + hostnames, and any term to keep out of the
 # public tree (e.g. unannounced companion-project codenames). Committing it would leak them.
-config/identifiers.local.txt
-# Pre-edit backups of the local configs (e.g. devices.local.json.bak-<ts>) - local safety copies.
-config/*.local.json.bak*
+**/config/identifiers.local.txt
+# Pre-edit backups / parked variants of the local configs (devices.local.json.bak-<ts>,
+# devices.local.json.v5-parked-<ts>) - local safety copies.
+**/config/*.local.json.*
 # Manual watering journal (#1137 "glug glug"): the maintainer's real waterings are local
 # operator ground truth, an append-only JSONL stream that grows per plant per season. Same
 # local-operator-data class as the configs above - stays on the machine, never committed.
-config/watering_log.local.jsonl
+**/config/watering_log.local.jsonl
 # Plant photos (#875 card identity block): camera photos carry EXIF/GPS of the
 # maintainer's home - a hard privacy fence, same class as the home coordinates above. The
 # real photos stay LOCAL; only a committed .gitkeep marks the dir. Exact path/format/size
